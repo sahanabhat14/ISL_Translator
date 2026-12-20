@@ -1,0 +1,22 @@
+{
+  "original": {
+    "correct": 61,
+    "count": 64,
+    "accuracy": 0.953125
+  },
+  "shift_right": {
+    "correct": 56,
+    "count": 64,
+    "accuracy": 0.875
+  },
+  "shift_up": {
+    "correct": 52,
+    "count": 64,
+    "accuracy": 0.8125
+  },
+  "smaller_hands": {
+    "correct": 61,
+    "count": 64,
+    "accuracy": 0.953125
+  }
+}

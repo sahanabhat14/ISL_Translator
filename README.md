@@ -125,3 +125,16 @@ Checks cover UI controls, resource cleanup, silent background behavior, responsi
 | start_app.bat | Windows local app launcher |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the team workflow and [CHANGELOG.md](CHANGELOG.md) for changes. The mentor report is in `output/pdf/ISL_Translator_Mentor_Review.pdf`; it describes project status as of 26 October 2026, rather than subsequent changes.
+
+
+## Public-data accuracy experiment (local candidate)
+
+The 15-sign model's small internal score does not imply accuracy for new people.
+See [PUBLIC_DATA_SOURCES.md](PUBLIC_DATA_SOURCES.md) for the attributed public
+subset, data preparation, group split and current experiment. The new candidate
+uses embedded hand-relative features and training-only geometric/temporal
+augmentation. On the small usable public new-user test it reaches 5/10 versus
+3/10 for the baseline, so it is **not a validated replacement**. Defaults and
+published models are preserved. Fresh live trials by the three testers are still
+needed. The new custom layer lives in robust_features.py and is registered by
+load_run; keep that module with any candidate model.

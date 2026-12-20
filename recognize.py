@@ -42,6 +42,7 @@ class StablePrediction:
 
 def load_run(path):
     import tensorflow as tf
+    from robust_features import CanonicalHandFeatures  # Register embedded feature layer.
     report = json.loads((path / "report.json").read_text(encoding="utf-8"))
     model = tf.keras.models.load_model(path / "isl_lstm.keras", compile=False)
     if report["input_shape"] != [FRAMES, FEATURES] or model.input_shape[1:] != (FRAMES, FEATURES):
@@ -59,6 +60,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="Check model and detector without opening a camera")
     parser.add_argument("--mute", action="store_true", help="Start with speech muted")
     parser.add_argument("--debug", action="store_true", help="Print candidate scores and sequence duration")
+    parser.add_argument("--confirmed-only", action="store_true",
+                        help="Display words only after confirmation, rather than every candidate")
     args = parser.parse_args()
     if not 0 < args.threshold <= 1:
         parser.error("--threshold must be in (0, 1]")
@@ -157,6 +160,8 @@ def main():
                 audio_status = "unavailable" if speaker.error else "muted" if muted else "on" if speaker.ready.is_set() else "starting"
                 # Display the best candidate immediately; speech still requires confirmation.
                 display_word = ("No sign" if candidate_word == "NO SIGN" else candidate_word) or status
+                if args.confirmed_only:
+                    display_word = status
                 for row, text in enumerate([display_word, f"Hands: {len(result.hand_landmarks)} | Q quit | R reset",
                                             f"Speech: {audio_status} | M mute | T audio test"]):
                     cv2.putText(frame, text, (15, 35 + 35*row), cv2.FONT_HERSHEY_SIMPLEX,

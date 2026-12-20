@@ -4,9 +4,10 @@ import json
 import threading
 
 import streamlit as st
-import streamlit.components.v1 as components
 from app_runtime import CameraSession
-from recognize import DEFAULT_RUN, ROOT
+from recognize import ROOT
+
+APP_MODEL = ROOT / "models" / "15_signs"
 
 
 def main():
@@ -45,7 +46,7 @@ def main():
         current = st.session_state.camera_session
         if current is not None and current.thread.is_alive():
             return
-        session = CameraSession(camera_lock(), DEFAULT_RUN,
+        session = CameraSession(camera_lock(), APP_MODEL,
                                 camera=st.session_state.get("camera_number", 0),
                                 speech=st.session_state.speech_enabled)
         st.session_state.camera_session = session
@@ -77,14 +78,14 @@ def main():
 
 
     st.title("ISL Translator")
-    st.caption("Webcam to text and speech")
+    st.caption("Webcam to text and speech · 15-sign model")
     try:
-        report = json.loads((DEFAULT_RUN / "report.json").read_text(encoding="utf-8"))
+        report = json.loads((APP_MODEL / "report.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
         st.error(f"Cannot read the model: {error}")
         st.stop()
     missing = [str(p.relative_to(ROOT)) for p in
-               [DEFAULT_RUN / "isl_lstm.keras", ROOT / "models/hand_landmarker.task"] if not p.exists()]
+               [APP_MODEL / "isl_lstm.keras", ROOT / "models/hand_landmarker.task"] if not p.exists()]
     if missing:
         st.error("Missing model files: " + ", ".join(missing))
         st.stop()
@@ -112,11 +113,11 @@ def main():
     with preview:
         stream = getattr(session, "preview", None)
         if session is not None and session.thread.is_alive() and stream is not None:
-            components.html(
+            st.iframe(
                 '<style>html,body{margin:0;background:#202829;overflow:hidden;}'
                 'img{width:100%;height:440px;object-fit:contain;border-radius:5px;}</style>'
                 '<img alt="Live camera preview" src="' + html.escape(stream.url, quote=True) + '">',
-                height=440, scrolling=False)
+                height=440, alt="Live camera preview")
         elif session is not None and session.thread.is_alive():
             # Fallback for alternate session implementations.
             frame = session.snapshot().get("frame")

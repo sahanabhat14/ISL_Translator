@@ -1,0 +1,71 @@
+{
+  "trial_directory": "data/user_trials/stop_bye_person1",
+  "purpose": "Untouched diagnostic test clips; exclude from training",
+  "baseline_model": "models/15_signs",
+  "baseline": {
+    "BYE": {
+      "tested": 5,
+      "correct": 5
+    },
+    "STOP": {
+      "wrong_as_BYE": 4,
+      "correct": 1,
+      "tested": 5
+    }
+  },
+  "candidate_model": "models/robust_20261030_002635",
+  "candidate": {
+    "BYE": {
+      "tested": 5,
+      "correct": 5
+    },
+    "STOP": {
+      "wrong_as_BYE": 5,
+      "correct": 0,
+      "tested": 5
+    }
+  },
+  "limitation": "One recording session, two signs; isolated clip top-1 predictions, not continuous recognition accuracy",
+  "files": [
+    {
+      "sha256": "4D3FDBD796ECC22684BA805E77E64BF81DD4C68EAE546CDD41D10B7E5EB99D00",
+      "file": "data\\user_trials\\stop_bye_person1\\BYE\\34714727473741ef9183c3e76c4d1f74.npy"
+    },
+    {
+      "sha256": "03AAD7A1CF9C88CF15CF09B093945BB22C5682985DFEA6A79FA34A5F0984FC08",
+      "file": "data\\user_trials\\stop_bye_person1\\BYE\\39808301b9164a199e73245f847a2277.npy"
+    },
+    {
+      "sha256": "8839E9B839680BB9EB408B7F193A51E51E16B3DD9ABF2241433CE424D4AB4334",
+      "file": "data\\user_trials\\stop_bye_person1\\BYE\\8162b99b23bc48ef89043f4b8408c404.npy"
+    },
+    {
+      "sha256": "8763FD689DCDBA429AAEE96A8A7B67A8F7CAFD5892F1F981520C14E9C77AFFFA",
+      "file": "data\\user_trials\\stop_bye_person1\\BYE\\9bea93373fe94d788c5db35a35e39f65.npy"
+    },
+    {
+      "sha256": "FDD7DF5AF840F3DCA94AEA2C79BCD90B83637F5A28A79AAA7B813A62363202CC",
+      "file": "data\\user_trials\\stop_bye_person1\\BYE\\a3c3e98169264aa2a8d1fe40549704c8.npy"
+    },
+    {
+      "sha256": "815CC14E8DABA2697507AADD40FB535BC54963B97E6889263A15AF881E545CDA",
+      "file": "data\\user_trials\\stop_bye_person1\\STOP\\1e9c0dae608f4f7893f6bbd9f0715ca7.npy"
+    },
+    {
+      "sha256": "E7D73403F5EA79F5F4318EDD1894BD9B01EFF4EB2D1F3E55046735ADA13F0FAB",
+      "file": "data\\user_trials\\stop_bye_person1\\STOP\\8c36b9fae5334d0282b254744100b45a.npy"
+    },
+    {
+      "sha256": "EFC06E365FBA3783A4307939E51DA08DEA930293F718E3DBA3BFC20640ED699D",
+      "file": "data\\user_trials\\stop_bye_person1\\STOP\\d06101933c92485e9eb4e0577e09167f.npy"
+    },
+    {
+      "sha256": "79A1E4922CB53E8D0CFD2F300C70D03261631BFE98AF00143B79A03D292E8AFF",
+      "file": "data\\user_trials\\stop_bye_person1\\STOP\\dbfe23aa6cee49c5863f69b78094f3ba.npy"
+    },
+    {
+      "sha256": "83BAEDD74EAA6400AE7314F5E8FF8A85778EF2058DB7E3577765599476F9F578",
+      "file": "data\\user_trials\\stop_bye_person1\\STOP\\f45ef71842ba4b4ca6e8001d67eeee02.npy"
+    }
+  ]
+}

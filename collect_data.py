@@ -14,6 +14,8 @@ parser.add_argument("--target", type=int, default=30,
                     help="Total valid clips per selected label, including existing clips")
 parser.add_argument("--wait-ready", action="store_true",
                     help="Wait for SPACE before starting each selected sign")
+parser.add_argument("--data-dir", type=Path, default=ROOT / "data",
+                    help="Separate recording directory, e.g. data/user_trials/person1")
 args = parser.parse_args()
 if args.target < 1:
     parser.error("--target must be positive")
@@ -43,7 +45,7 @@ if not cap.isOpened():
     raise RuntimeError("Camera not detected")
 
 start = time.monotonic()
-_, existing_labels, _, _ = load_dataset(ROOT / "data")
+_, existing_labels, _, _ = load_dataset(args.data_dir)
 
 with HandLandmarker.create_from_options(options) as detector:
 
@@ -75,7 +77,7 @@ with HandLandmarker.create_from_options(options) as detector:
     try:
         for sign in signs:
             label_index = SIGNS.index(sign)
-            (ROOT / "data" / sign).mkdir(parents=True, exist_ok=True)
+            (args.data_dir / sign).mkdir(parents=True, exist_ok=True)
 
             n = int((existing_labels == label_index).sum())
             print(f"{sign}: {n} valid recordings, {max(0, recordings - n)} remaining")
@@ -134,7 +136,7 @@ with HandLandmarker.create_from_options(options) as detector:
                 except ValueError as error:
                     print(f"Not saved: {error}. Check lighting and keep hands in view.")
                     continue
-                destination = ROOT / "data" / sign / f"{uuid4().hex}.npy"
+                destination = args.data_dir / sign / f"{uuid4().hex}.npy"
                 np.save(destination, sequence)
                 n += 1
                 print(f"Saved {destination}")
